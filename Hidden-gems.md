@@ -18,7 +18,7 @@ I developed features for Earl Grey faster than I could document them. This page 
 #### Shorthand for relative path modules
 
     require:
-      ./foo ;; equivalent to `"./foo" as foo`
-      .foo ;; same as above
-      ./foo/bar ;; equivalent to `"./foo/bar" as bar`
-      ../baz ;; equivalent to `"../baz" as baz`
+      ./foo             ;; equivalent to `"./foo" as foo`
+      .foo              ;; same as above
+      ./foo/bar         ;; equivalent to `"./foo/bar" as bar`
+      ../baz            ;; equivalent to `"../baz" as baz`
