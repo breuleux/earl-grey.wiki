@@ -40,3 +40,14 @@ Using `*->` instead of the usual arrow gets you a generator function:
     gen func = -> yield 1
     ;; equiavalent to
     func = *-> yield 1
+
+#### Bind `@` to `this`
+
+Use the at-arrow `@->` to bind `@` to the current value of `this`. You can then use `@` in all child scopes to refer back to the ancestor `@->` method.
+
+    foo = @->
+       @bar = "baz!!"
+
+       read-file("/var/lib/foo") with (file) ->
+          print @bar
+          ;; outputs "baz!!"
