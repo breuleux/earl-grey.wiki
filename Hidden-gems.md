@@ -31,7 +31,7 @@ Normally, if you do `await f()` where `f()` is synchronous, it will still use th
 
 The existential operator `??` is useful for soaking up null references in a chain of properties.
 
-    kilowatt-hours = tesla.model-s??().battery??.kw-h
+    kilowatt-hours = tesla.model-s??().battery??.kw-h or 0
 
 #### `gen` function shorthand
 
