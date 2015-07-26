@@ -41,7 +41,7 @@ Using `*->` instead of the usual arrow gets you a generator function:
     ;; equiavalent to
     func = *-> yield 1
 
-#### Bind `@` to `this`
+#### `method` and `@->`
 
 Use the at-arrow `@->` to bind `@` to the current value of `this`. You can then use `@` in all child scopes to refer back to the ancestor `@->` method.
 
@@ -51,3 +51,16 @@ Use the at-arrow `@->` to bind `@` to the current value of `this`. You can then 
        read-file("/var/lib/foo") with (file) ->
           print @bar
           ;; outputs "baz!!"
+
+The same thing goes for the `method` keyword:
+
+    method adder = x ->
+        @nums.push(x)
+
+    class ListOfNums:
+        constructor(@nums) = pass
+        add = adder
+
+    my-list = ListOfNums({1, 2})
+    my-list.add(3)
+    print my-list ;; => { nums: [ 1, 2, 3 ] }
