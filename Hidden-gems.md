@@ -9,10 +9,8 @@ I developed features for Earl Grey faster than I could document them. This page 
 
     require:
       fs ->
-        (
          promisify! read-file as fs-read
          promisify! append-file
-        )
       promisify! some-module
 
 #### Shorthand for relative path modules
@@ -64,3 +62,18 @@ The same thing goes for the `method` keyword:
     my-list = ListOfNums({1, 2})
     my-list.add(3)
     print my-list ;; => { nums: [ 1, 2, 3 ] }
+
+#### The `as` operator
+
+The `as` operator acts like an inverted `=`:
+
+    options as {=> verbose, => interactive}
+
+is equivalent to:
+
+    {=> verbose, => interactive} = options
+
+`as` is also suitable to bind variables inside the condition of `if` statements (you can also use `=`, but then you need to bracket it):
+
+    if f(x) as result:
+        print result
