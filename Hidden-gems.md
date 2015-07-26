@@ -26,3 +26,9 @@ I developed features for Earl Grey faster than I could document them. This page 
 #### `eager-async` keyword
 
 Normally, if you do `await f()` where `f()` is synchronous, it will still use the `await` as an opportunity to interleave the function's execution with something else. `eager-async` will only do it if you truly are awaiting a promise. So the bottom line is that with `eager-async` you can define a function that's async if you pass an `async` function to it, and synchronous if you pass a synchronous function to it.
+
+#### Existential operator
+
+The existential operator `??` is useful for soaking up null references in a chain of properties.
+
+    kilowatt-hours = tesla.model-s??().battery??.kw-h
