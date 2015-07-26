@@ -14,3 +14,11 @@ I developed features for Earl Grey faster than I could document them. This page 
          promisify! append-file
         )
       promisify! some-module
+
+#### Shorthand for relative path modules
+
+    require:
+      ./foo ;; equivalent to `"./foo" as foo`
+      .foo ;; same as above
+      ./foo/bar ;; equivalent to `"./foo/bar" as bar`
+      ../baz ;; equivalent to `"../baz" as baz`
