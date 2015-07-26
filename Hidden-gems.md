@@ -4,3 +4,13 @@ I developed features for Earl Grey faster than I could document them. This page 
 
     x = 1; y = 2; z = 3
     {= x, = y, = z}       ;; is shorthand for {x = x, y = y, z = z}
+
+#### Use `promisify` as a projector
+
+    require:
+      fs ->
+        (
+         promisify! read-file as fs-read
+         promisify! append-file
+        )
+      promisify! some-module
