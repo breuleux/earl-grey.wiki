@@ -77,3 +77,18 @@ is equivalent to:
 
     if f(x) as result:
         print result
+
+#### `maybe` in patterns (>= 0.0.11)
+
+`maybe pattern` puts `null` in all variables of the pattern if the pattern does not match.
+
+    maybe String? x = 123   ;; x is null
+    maybe {x, y} = 123      ;; x and y are null
+
+#### `if` in patterns
+
+    if{x, x.a, y.b} = 100     ;; equivalent to if{x; x.a = 100; y.b = 100}
+
+#### `earl clean`
+
+You can use the `earl clean directory` command to remove all cached code in that directory (all `egcache` subdirectories). By default the current directory is cleaned.
